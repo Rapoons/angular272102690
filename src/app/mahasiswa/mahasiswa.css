@@ -44,6 +44,14 @@
   padding-right: 0.75rem;
 }
 
+/* Isi sel membungkus ke baris berikutnya (tidak terpotong "...") */
+:host ::ng-deep #tabel-mahasiswa .tabulator-row .tabulator-cell {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
 /* Footer halaman di tengah */
 :host ::ng-deep #tabel-mahasiswa .tabulator-footer .tabulator-footer-contents {
   justify-content: center;

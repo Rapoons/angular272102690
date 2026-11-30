@@ -40,8 +40,14 @@
               </div>
               <div class="card-body p-0">
                 <div class="p-3 text-center">
-                  <label for="searchMahasiswa" class="fw-semibold me-2">Search:</label>
-                  <input type="search" id="searchMahasiswa" class="form-control d-inline-block w-auto" (input)="search($event)" />
+                  <div class="input-group w-auto d-inline-flex" style="max-width: 360px">
+                    <input #kata type="search" id="searchMahasiswa" class="form-control"
+                           placeholder="Cari NIM, nama, alamat..."
+                           (input)="search(kata.value)" (keyup.enter)="search(kata.value)" />
+                    <button class="btn btn-primary" type="button" (click)="search(kata.value)">
+                      <i class="bi bi-search"></i> Cari
+                    </button>
+                  </div>
                 </div>
                 <div id="tabel-mahasiswa"></div>
               </div>
