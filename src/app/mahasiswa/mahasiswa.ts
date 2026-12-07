@@ -98,10 +98,10 @@ export class Mahasiswa implements AfterViewInit {
                 return `${d.TempatLahir}, ${d.TanggalLahir}`;
               },
             },
-            { title: 'JP', field: 'JP', responsive: 4, minWidth: 80, width: 90, hozAlign: 'center', headerSort: false },
+            { title: 'JP', field: 'JP', responsive: 4, minWidth: 80, width: 90, hozAlign: 'center', headerHozAlign: 'center', headerSort: false },
             { title: 'Alamat', field: 'Alamat', responsive: 5, minWidth: 160, widthGrow: 2 },
             { title: 'Status', field: 'StatusNikah', responsive: 6, minWidth: 140, width: 160, headerSort: false },
-            { title: 'Tahun Masuk', field: 'TahunMasuk', responsive: 7, minWidth: 110, width: 120, hozAlign: 'center' },
+            { title: 'Tahun Masuk', field: 'TahunMasuk', responsive: 7, minWidth: 110, width: 130, hozAlign: 'center', headerHozAlign: 'center', headerSort: false },
           ],
         });
       });
@@ -137,13 +137,12 @@ export class Mahasiswa implements AfterViewInit {
     const tanggalLahir = this.val('tanggalLahirText');
     const tempatLahir = this.val('tempatLahirText');
 
-    // VALIDASI
     if (!nim || !nama || !tempatLahir || !tanggalLahir || !alamat || !tahunMasuk) {
       alert('Semua data wajib diisi!');
       return;
     }
 
-    // URL BENAR
+
     const url =
       'https://stmikpontianak.cloud/011100862/tambahMahasiswa.php?' +
       'alamat=' + encodeURIComponent(alamat) +
